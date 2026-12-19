@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Computer Science Group A - Class Resources">
+  <title>Class Resources | Computer Science Group A</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <!-- User Menu / Login Button -->
+  <div id="userMenu" class="user-menu">
+    <button class="login-btn">Login</button>
+  </div>
+
+  <header class="site-header">
+    <div class="brand">
+      <span class="logo">📚</span>
+      <h1>Class Resources</h1>
+    </div>
+    <span class="header-note">Computer Science Group A - All Course Materials</span>
+  </header>
+
+  <main>
+    <!-- ===== HERO SECTION ===== -->
+    <section class="hero">
+      <div class="hero-content">
+        <h1>Access Your Course Resources</h1>
+        <p class="intro">Download lecture notes, assignments, past questions, and other materials for your Computer Science group.</p>
+        <div class="search-section">
+          <input type="text" id="courseSearch" placeholder="Search courses..." class="search-input">
+          <span class="search-icon">🔍</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== TABS ===== -->
+    <div class="tabs">
+      <button class="tab-tab" data-tab="courses" data-active="true">Courses</button>
+      <button class="tab-tab" data-tab="recently-added">Recently Added</button>
+      <button class="tab-tab" data-tab="popular">Popular</button>
+    </div>
+
+    <!-- ===== COURSES SECTION ===== -->
+    <section class="courses-section" id="coursesSection">
+      <h2>Your Courses</h2>
+      <div id="coursesGrid" class="courses-grid">
+        <!-- Courses will be loaded here -->
+      </div>
+    </section>
+
+    <!-- ===== RECENTLY ADDED SECTION ===== -->
+    <section class="section" id="recently-addedSection" style="display:none">
+      <h2>Recently Added</h2>
+      <div id="recentGrid" class="courses-grid"></div>
+    </section>
+
+    <!-- ===== POPULAR SECTION ===== -->
+    <section class="section" id="popularSection" style="display:none">
+      <h2>Popular Resources</h2>
+      <div id="popularGrid" class="courses-grid"></div>
+    </section>
+
+    <!-- ===== RESOURCE MODAL ===== -->
+    <dialog id="resourceModal" class="modal">
+      <div class="modal-content">
+        <button class="modal-close" aria-label="Close">×</button>
+        <h3 id="modalTitle">Course Resources</h3>
+        <p id="modalDescription" class="modal-description"></p>
+
+        <div id="resourceList" class="resource-list">
+          <!-- Resources will be listed here -->
+        </div>
+
+        <div class="upload-section">
+          <h4>Upload Resource</h4>
+          <label class="upload-btn">
+            <span>📤 Upload Files</span>
+            <input type="file" id="fileInput" accept=".pdf,.doc,.docx,.ppt,.pptx,.zip,.txt,.csv,.xlsx,.jpg,.png" multiple>
+          </label>
+          <button id="uploadBtn" class="upload-button">Process Upload</button>
+          <div id="uploadPreview" class="upload-preview"></div>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- ===== PREVIEW MODAL ===== -->
+    <dialog id="previewModal" class="modal preview-modal">
+      <div class="modal-content preview-content">
+        <button class="modal-close preview-close" aria-label="Close">×</button>
+        <div class="preview-header">
+          <h3 id="previewTitle">File Preview</h3>
+          <p id="previewCourse" class="preview-course"></p>
+        </div>
+        <div id="previewContent" class="preview-body"></div>
+      </div>
+    </dialog>
+
+    <!-- ===== LOGIN MODAL ===== -->
+    <dialog id="loginModal" class="modal">
+      <div class="modal-content login-content">
+        <button class="modal-close login-close" aria-label="Close">×</button>
+        <h3>Login to Download</h3>
+        <p class="modal-description">Enter your details to access resources.</p>
+        <form id="loginForm">
+          <div class="form-row">
+            <div>
+              <label for="loginName">Full Name</label>
+              <input type="text" id="loginName" placeholder="Your name" required>
+            </div>
+            <div>
+              <label for="loginEmail">Email Address</label>
+              <input type="email" id="loginEmail" placeholder="you@example.com" required>
+            </div>
+          </div>
+          <div id="loginError" class="login-error" hidden>
+            <span>✕</span> Please fill in all fields
+          </div>
+          <button type="submit" class="login-button">Continue</button>
+        </form>
+      </div>
+    </dialog>
+
+    <!-- ===== ADMIN SECTION ===== -->
+    <div id="adminSection" class="admin-section">
+      <button id="adminLoginToggle" class="admin-toggle">⚙️ Admin Login</button>
+
+      <div class="admin-panel" id="adminPanel">
+        <div class="modal-tabs">
+          <button class="tab-button active" data-tab="add-course">Add Course</button>
+          <button class="tab-button" data-tab="manage-resources">Manage Resources</button>
+          <button class="tab-button" data-tab="settings">Settings</button>
+        </div>
+
+        <div class="modal-panels">
+          <!-- Add Course Tab -->
+          <div class="tab-panel active" data-tab-content="add-course">
+            <h3>Add New Course</h3>
+            <form id="addCourseForm" class="admin-form">
+              <div class="form-row">
+                <div>
+                  <label for="newCourseName">Course Name</label>
+                  <input type="text" id="newCourseName" placeholder="e.g. Programming I" required>
+                </div>
+                <div>
+                  <label for="newCourseCode">Course Code</label>
+                  <input type="text" id="newCourseCode" placeholder="e.g. CS101" required>
+                </div>
+              </div>
+              <button type="submit" class="admin-button">Add Course</button>
+            </form>
+          </div>
+
+          <!-- Manage Resources Tab -->
+          <div class="tab-panel" data-tab-content="manage-resources">
+            <h3>Manage Course Resources</h3>
+            <div id="resourceManager" class="resource-manager">
+              <!-- Dynamic content will appear here -->
+            </div>
+          </div>
+
+          <!-- Settings Tab -->
+          <div class="tab-panel" data-tab-content="settings">
+            <h3>Settings</h3>
+            <div class="admin-section-group">
+              <div class="setting-item">
+                <label>Max boys per group: <input type="number" id="maxBoys" value="5" min="1" max="20"></label>
+              </div>
+              <div class="setting-item">
+                <label>Allow file uploads: <input type="checkbox" id="allowUploads" checked></label>
+              </div>
+            </div>
+            <button class="admin-button" id="saveSettingsBtn">Save Settings</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== ADMIN LOGIN DIALOG ===== -->
+    <dialog id="adminLoginDialog" class="modal">
+      <div class="modal-content login-content">
+        <button class="modal-close" aria-label="Close">×</button>
+        <h3>Admin Access</h3>
+        <p class="modal-description">Enter admin password to continue.</p>
+        <form id="adminLoginForm">
+          <input type="password" id="adminPassword" placeholder="Password" required>
+          <div id="adminLoginError" class="login-error" hidden>
+            <span>✕</span> Incorrect password
+          </div>
+          <button type="submit" class="admin-button">Unlock</button>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <span>© <span id="year"></span> Class Resources | Computer Science Group A</span>
+    <span>Independent class platform · Not an official university website</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
