@@ -133,6 +133,9 @@ function logout() {
   state.isLoggedIn = false;
   state.user = null;
   state.activeCourse = null;
+  state.isAdmin = false;
+  els.adminPanel.hidden = true;
+  els.adminLoginToggle.textContent = '⚙️ Admin Login';
   renderUserMenu();
   hideResourceModal();
 }
@@ -373,6 +376,13 @@ function loadResourceManager() {
 
 function onAddCourseSubmit(e) {
   e.preventDefault();
+
+  // Only admin can add courses
+  if (!state.isAdmin) {
+    alert('Only admin can add courses.');
+    return;
+  }
+
   const name = els.newCourseName.value.trim();
   const code = els.newCourseCode.value.trim().toUpperCase();
 
@@ -453,14 +463,15 @@ function setupEventListeners() {
   document.querySelector('.login-close')?.addEventListener('click', hideLoginModal);
 }
 
-// Admin login (password: admin)
+// Admin login (password: M1K3D0UG@$#)
 function processAdminLogin(e) {
   e.preventDefault();
   const pwd = els.adminPassword.value;
-  if (pwd === 'admin') {
+  if (pwd === 'M1K3D0UG@$#') {
     els.adminLoginDialog.close();
     state.isAdmin = true;
     els.adminPanel.hidden = false;
+    els.adminLoginToggle.textContent = '🔓 Admin Panel';
     loadResourceManager();
   } else {
     els.adminLoginError.hidden = false;
