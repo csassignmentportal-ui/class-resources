@@ -657,6 +657,11 @@ footer {
   font-size: 11px;
 }
 
+footer a {
+  color: inherit;
+  text-decoration: underline;
+}
+
 /* Empty states */
 .no-courses,
 .no-resources,
